@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haritha | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-card: #121a33;
+      --text: #f5f7ff;
+      --muted: #b6c1e6;
+      --brand: #71b7ff;
+      --brand-2: #8b5cf6;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.25), transparent 35%),
+        radial-gradient(circle at 10% 5%, rgba(113, 183, 255, 0.2), transparent 35%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand span {
+      color: var(--brand);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--text);
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .hero {
+      min-height: calc(100vh - 70px);
+      display: grid;
+      align-items: center;
+      padding-top: 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.7rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, var(--brand), #9a83ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 55ch;
+      color: var(--muted);
+      margin-bottom: 1.6rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 0.75rem 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      color: #050816;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 1.6rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.6rem;
+      color: var(--muted);
+    }
+
+    .hero-card li::before {
+      content: "✦ ";
+      color: var(--brand);
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      max-width: 60ch;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .tile h4 {
+      margin-bottom: 0.4rem;
+    }
+
+    .tile p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .project {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+    }
+
+    .project h4 {
+      margin-bottom: 0.45rem;
+    }
+
+    .project p {
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--brand);
+      border: 1px solid rgba(113, 183, 255, 0.35);
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+      margin-right: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact {
+      text-align: center;
+      padding-bottom: 80px;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      nav ul {
+        gap: 0.7rem;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Haritha<span>.design</span></a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Graphic Designer • Video Editor</span>
+        <h1>
+          I build clean, bold visuals that make
+          <span class="gradient">brands unforgettable.</span>
+        </h1>
+        <p>
+          Hi, I'm Haritha. I create social media creatives, brand identity kits, and short-form video edits that help businesses stand out online.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">View my work</a>
+          <a class="btn btn-outline" href="mailto:hello@haritha.design">Email me</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="Highlights">
+        <h3>Quick Highlights</h3>
+        <ul>
+          <li>3+ years in design and editing</li>
+          <li>20+ branding and social media projects</li>
+          <li>Tools: Photoshop, Illustrator, Premiere Pro, Canva</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About me</h2>
+      <p class="section-subtitle">
+        I combine strong visuals and storytelling to produce creative assets for startups and growing brands.
+        My focus is design that looks great and also supports clear business goals.
+      </p>
+      <div class="about-grid">
+        <article class="tile">
+          <h4>Brand Identity</h4>
+          <p>Logo concepts, brand colors, typography systems, and reusable templates.</p>
+        </article>
+        <article class="tile">
+          <h4>Social Content</h4>
+          <p>Instagram posts, ad creatives, reels covers, and campaign visuals.</p>
+        </article>
+        <article class="tile">
+          <h4>Video Editing</h4>
+          <p>Reels and promo edits with transitions, subtitles, and sound design.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Featured projects</h2>
+      <p class="section-subtitle">A few sample project types you can replace with your real work.</p>
+      <div class="projects">
+        <article class="project">
+          <h4>Glow Beauty Rebrand</h4>
+          <p>Created a complete visual identity for a skincare startup.</p>
+          <span class="tag">Branding</span><span class="tag">Logo</span>
+        </article>
+        <article class="project">
+          <h4>Fitness Reel Campaign</h4>
+          <p>Edited short-form videos that improved engagement across Instagram.</p>
+          <span class="tag">Video</span><span class="tag">Reels</span>
+        </article>
+        <article class="project">
+          <h4>Cafe Social Kit</h4>
+          <p>Designed monthly social templates and promotional launch creatives.</p>
+          <span class="tag">Social Media</span><span class="tag">Ads</span>
+        </article>
+        <article class="project">
+          <h4>Event Promo Pack</h4>
+          <p>Developed posters, stories, and short teasers for a college fest.</p>
+          <span class="tag">Print</span><span class="tag">Digital</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Let's work together</h2>
+      <p class="section-subtitle">Open to freelance projects and long-term collaborations.</p>
+      <div class="contact-box">
+        <p>Email: <a href="mailto:hello@haritha.design">hello@haritha.design</a></p>
+        <p>Instagram: <a href="#" aria-label="Instagram profile">@haritha.design</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Haritha. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
