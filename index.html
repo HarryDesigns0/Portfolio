@@ -3,25 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haritha | Portfolio</title>
+  <meta name="description" content="Haritha's portfolio: branding, social media design, and video editing." />
+  <title>Haritha | Creative Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1020;
-      --bg-card: #121a33;
-      --text: #f5f7ff;
-      --muted: #b6c1e6;
-      --brand: #71b7ff;
-      --brand-2: #8b5cf6;
+      --bg: #090f1f;
+      --surface: #111a35;
+      --surface-2: #172246;
+      --text: #f2f5ff;
+      --muted: #b8c2e6;
+      --accent: #73bcff;
+      --accent-2: #a073ff;
+      --ring: rgba(115, 188, 255, 0.45);
       --border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 16px 35px rgba(0, 0, 0, 0.35);
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     html {
@@ -30,11 +34,11 @@
 
     body {
       font-family: "Inter", sans-serif;
-      color: var(--text);
       background:
-        radial-gradient(circle at 90% 10%, rgba(139, 92, 246, 0.25), transparent 35%),
-        radial-gradient(circle at 10% 5%, rgba(113, 183, 255, 0.2), transparent 35%),
+        radial-gradient(circle at 15% 5%, rgba(115, 188, 255, 0.2), transparent 35%),
+        radial-gradient(circle at 85% 0%, rgba(160, 115, 255, 0.23), transparent 40%),
         var(--bg);
+      color: var(--text);
       line-height: 1.6;
     }
 
@@ -43,112 +47,89 @@
       text-decoration: none;
     }
 
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
     .container {
       width: min(1100px, 92%);
-      margin: 0 auto;
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: #fff;
+      color: #000;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      z-index: 9999;
+    }
+
+    .skip-link:focus {
+      left: 10px;
+      top: 10px;
     }
 
     nav {
       position: sticky;
       top: 0;
-      z-index: 99;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 16, 32, 0.7);
+      z-index: 200;
+      backdrop-filter: blur(10px);
+      background: rgba(9, 15, 31, 0.75);
       border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
-      height: 70px;
+      min-height: 72px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
     }
 
     .brand {
-      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
+      font-size: 1.1rem;
     }
 
     .brand span {
-      color: var(--brand);
+      color: var(--accent);
     }
 
-    nav ul {
+    .nav-links {
       list-style: none;
       display: flex;
-      gap: 1.2rem;
+      align-items: center;
+      gap: 1rem;
+      color: var(--muted);
       font-weight: 500;
-      color: var(--muted);
     }
 
-    nav a:hover,
-    nav a:focus-visible {
-      color: var(--text);
-    }
-
-    section {
-      padding: 72px 0;
-    }
-
-    .hero {
-      min-height: calc(100vh - 70px);
-      display: grid;
-      align-items: center;
-      padding-top: 2rem;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2rem;
-      align-items: center;
-    }
-
-    .eyebrow {
+    .nav-links a {
       display: inline-block;
-      font-size: 0.85rem;
-      padding: 0.35rem 0.65rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      margin-bottom: 1.2rem;
-      color: var(--muted);
+      border-radius: 8px;
+      padding: 0.35rem 0.55rem;
     }
 
-    h1 {
-      font-size: clamp(2rem, 6vw, 3.7rem);
-      line-height: 1.1;
-      margin-bottom: 1rem;
-    }
-
-    .gradient {
-      background: linear-gradient(90deg, var(--brand), #9a83ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 55ch;
-      color: var(--muted);
-      margin-bottom: 1.6rem;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+      outline: none;
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .btn {
+      display: inline-block;
       border: 0;
       border-radius: 12px;
       padding: 0.75rem 1.1rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.2s ease, opacity 0.2s ease;
-      text-decoration: none;
-      display: inline-block;
     }
 
     .btn:hover {
@@ -157,125 +138,269 @@
     }
 
     .btn-primary {
-      background: linear-gradient(90deg, var(--brand), var(--brand-2));
-      color: #050816;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #061129;
     }
 
-    .btn-outline {
-      border: 1px solid var(--border);
-      color: var(--text);
+    .btn-secondary {
       background: transparent;
-    }
-
-    .hero-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 1.6rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
 
-    .hero-card h3 {
-      margin-bottom: 0.75rem;
+    section {
+      padding: 75px 0;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      align-items: center;
+      padding-top: 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 100px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.7rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      max-width: 12ch;
+    }
+
+    .accent-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      max-width: 55ch;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .social-list {
+      display: flex;
+      gap: 0.8rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex-wrap: wrap;
+    }
+
+    .social-list a {
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-panel {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel h2 {
       font-size: 1.1rem;
+      margin-bottom: 0.7rem;
     }
 
-    .hero-card ul {
+    .hero-panel ul {
       list-style: none;
       display: grid;
       gap: 0.6rem;
       color: var(--muted);
+      margin-bottom: 1rem;
     }
 
-    .hero-card li::before {
+    .hero-panel li::before {
       content: "✦ ";
-      color: var(--brand);
+      color: var(--accent);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
     }
 
     .section-title {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      margin-bottom: 0.6rem;
-    }
-
-    .section-subtitle {
-      color: var(--muted);
-      margin-bottom: 1.8rem;
-      max-width: 60ch;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-    }
-
-    .tile {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
-    }
-
-    .tile h4 {
-      margin-bottom: 0.4rem;
-    }
-
-    .tile p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-    }
-
-    .project {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem;
-      transition: transform 0.2s ease;
-    }
-
-    .project:hover {
-      transform: translateY(-4px);
-    }
-
-    .project h4 {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
       margin-bottom: 0.45rem;
     }
 
-    .project p {
+    .section-subtitle {
+      max-width: 60ch;
       color: var(--muted);
-      margin-bottom: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-grid,
+    .project-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .service-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--muted);
       font-size: 0.95rem;
     }
 
+    .project-meta {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
     .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      color: var(--brand);
-      border: 1px solid rgba(113, 183, 255, 0.35);
+      border: 1px solid rgba(115, 188, 255, 0.45);
+      color: var(--accent);
       border-radius: 999px;
       padding: 0.2rem 0.55rem;
-      margin-right: 0.35rem;
-      margin-bottom: 0.25rem;
+      font-size: 0.8rem;
+      background: rgba(115, 188, 255, 0.08);
     }
 
-    .contact {
-      text-align: center;
-      padding-bottom: 80px;
+    .timeline {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1.1rem;
     }
 
-    .contact-box {
-      background: var(--bg-card);
+    .timeline-item {
+      padding: 0.85rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .timeline-item strong {
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-wrap {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.6rem;
-      max-width: 600px;
-      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      color: var(--muted);
+    }
+
+    .contact-list a {
+      color: var(--text);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .contact-form label {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.68rem 0.75rem;
+      font: inherit;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: 2px solid var(--ring);
+      border-color: transparent;
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 0.45rem;
     }
 
     footer {
@@ -286,124 +411,205 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 930px) {
       .hero-grid,
-      .about-grid {
+      .service-grid,
+      .contact-wrap {
         grid-template-columns: 1fr;
       }
 
-      nav ul {
-        gap: 0.7rem;
-        font-size: 0.95rem;
+      .nav-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 0.6rem 0;
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
       }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <nav>
     <div class="container nav-inner">
-      <a class="brand" href="#home">Haritha<span>.design</span></a>
-      <ul>
+      <a href="#home" class="brand">Haritha<span>.design</span></a>
+      <ul class="nav-links" aria-label="Primary">
         <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
 
-  <header class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Graphic Designer • Video Editor</span>
-        <h1>
-          I build clean, bold visuals that make
-          <span class="gradient">brands unforgettable.</span>
-        </h1>
-        <p>
-          Hi, I'm Haritha. I create social media creatives, brand identity kits, and short-form video edits that help businesses stand out online.
+  <main id="main">
+    <header class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="pill">Available for freelance projects</p>
+          <h1>
+            I design content that helps
+            <span class="accent-text">brands grow online.</span>
+          </h1>
+          <p class="hero-lead">
+            Hi, I’m Haritha — a graphic designer and video editor focused on visual identities,
+            campaign creatives, and short-form content that turns attention into engagement.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">See my work</a>
+            <a class="btn btn-secondary" href="#contact">Start a project</a>
+          </div>
+          <div class="social-list" aria-label="Social links">
+            <a href="mailto:hello@haritha.design">hello@haritha.design</a>
+            <a href="#" aria-label="Instagram profile">Instagram</a>
+            <a href="#" aria-label="Behance profile">Behance</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Profile highlights">
+          <h2>Highlights</h2>
+          <ul>
+            <li>Branding + social media design specialist</li>
+            <li>Short-form video editing for reels and ads</li>
+            <li>Design systems with reusable templates</li>
+          </ul>
+          <div class="stats" aria-label="Quick stats">
+            <div class="stat"><strong>30+</strong><span>Projects</span></div>
+            <div class="stat"><strong>12</strong><span>Clients</span></div>
+            <div class="stat"><strong>3+ yrs</strong><span>Experience</span></div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About me</h2>
+        <p class="section-subtitle">
+          I create polished visual experiences that combine strong aesthetics with clear communication.
+          My process blends strategy, design, and storytelling so every asset supports your goals.
         </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">View my work</a>
-          <a class="btn btn-outline" href="mailto:hello@haritha.design">Email me</a>
+
+        <div class="timeline" aria-label="Experience">
+          <article class="timeline-item">
+            <strong>Freelance Creative Designer</strong>
+            <p class="card-copy">2023 — Present · Branding, social media campaigns, video edits for small businesses and startups.</p>
+          </article>
+          <article class="timeline-item">
+            <strong>Visual Content Designer</strong>
+            <p class="card-copy">2021 — 2023 · Designed launch creatives, ad sets, and content templates for marketing teams.</p>
+          </article>
         </div>
       </div>
-      <aside class="hero-card" aria-label="Highlights">
-        <h3>Quick Highlights</h3>
-        <ul>
-          <li>3+ years in design and editing</li>
-          <li>20+ branding and social media projects</li>
-          <li>Tools: Photoshop, Illustrator, Premiere Pro, Canva</li>
-        </ul>
-      </aside>
-    </div>
-  </header>
+    </section>
 
-  <section id="about">
-    <div class="container">
-      <h2 class="section-title">About me</h2>
-      <p class="section-subtitle">
-        I combine strong visuals and storytelling to produce creative assets for startups and growing brands.
-        My focus is design that looks great and also supports clear business goals.
-      </p>
-      <div class="about-grid">
-        <article class="tile">
-          <h4>Brand Identity</h4>
-          <p>Logo concepts, brand colors, typography systems, and reusable templates.</p>
-        </article>
-        <article class="tile">
-          <h4>Social Content</h4>
-          <p>Instagram posts, ad creatives, reels covers, and campaign visuals.</p>
-        </article>
-        <article class="tile">
-          <h4>Video Editing</h4>
-          <p>Reels and promo edits with transitions, subtitles, and sound design.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="section-subtitle">Flexible creative support tailored to your brand and content needs.</p>
 
-  <section id="projects">
-    <div class="container">
-      <h2 class="section-title">Featured projects</h2>
-      <p class="section-subtitle">A few sample project types you can replace with your real work.</p>
-      <div class="projects">
-        <article class="project">
-          <h4>Glow Beauty Rebrand</h4>
-          <p>Created a complete visual identity for a skincare startup.</p>
-          <span class="tag">Branding</span><span class="tag">Logo</span>
-        </article>
-        <article class="project">
-          <h4>Fitness Reel Campaign</h4>
-          <p>Edited short-form videos that improved engagement across Instagram.</p>
-          <span class="tag">Video</span><span class="tag">Reels</span>
-        </article>
-        <article class="project">
-          <h4>Cafe Social Kit</h4>
-          <p>Designed monthly social templates and promotional launch creatives.</p>
-          <span class="tag">Social Media</span><span class="tag">Ads</span>
-        </article>
-        <article class="project">
-          <h4>Event Promo Pack</h4>
-          <p>Developed posters, stories, and short teasers for a college fest.</p>
-          <span class="tag">Print</span><span class="tag">Digital</span>
-        </article>
+        <div class="service-grid">
+          <article class="card">
+            <h3>Brand Identity</h3>
+            <p>Logo direction, typography, colors, and style guidelines for consistent visual branding.</p>
+          </article>
+          <article class="card">
+            <h3>Social Media Design</h3>
+            <p>Instagram posts, carousels, story sets, thumbnails, and ad creatives designed for engagement.</p>
+          </article>
+          <article class="card">
+            <h3>Video Editing</h3>
+            <p>Fast-paced edits with captions, transitions, and sound treatment for short-form platforms.</p>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="contact" id="contact">
-    <div class="container">
-      <h2 class="section-title">Let's work together</h2>
-      <p class="section-subtitle">Open to freelance projects and long-term collaborations.</p>
-      <div class="contact-box">
-        <p>Email: <a href="mailto:hello@haritha.design">hello@haritha.design</a></p>
-        <p>Instagram: <a href="#" aria-label="Instagram profile">@haritha.design</a></p>
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured projects</h2>
+        <p class="section-subtitle">Replace these sample cards with your actual case studies and links.</p>
+
+        <div class="project-grid">
+          <article class="card">
+            <h3>Glow Beauty Rebrand</h3>
+            <p>Built a complete visual identity and social launch kit for a skincare startup.</p>
+            <div class="project-meta"><span class="tag">Branding</span><span class="tag">Social Kit</span></div>
+          </article>
+          <article class="card">
+            <h3>FitDaily Reel Series</h3>
+            <p>Edited a monthly reel campaign with motion graphics and subtitle-driven storytelling.</p>
+            <div class="project-meta"><span class="tag">Video</span><span class="tag">Reels</span></div>
+          </article>
+          <article class="card">
+            <h3>Campus Fest Promo Pack</h3>
+            <p>Designed teaser posters, countdown stories, and event announcement assets.</p>
+            <div class="project-meta"><span class="tag">Campaign</span><span class="tag">Print + Digital</span></div>
+          </article>
+          <article class="card">
+            <h3>Cafe Monthly Content</h3>
+            <p>Delivered evergreen and offer-based templates that simplified weekly posting.</p>
+            <div class="project-meta"><span class="tag">Templates</span><span class="tag">Ads</span></div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Let’s work together</h2>
+        <p class="section-subtitle">Share your project goals and I’ll get back to you with next steps.</p>
+
+        <div class="contact-wrap">
+          <article class="contact-card">
+            <h3>Contact details</h3>
+            <ul class="contact-list">
+              <li>Email: <a href="mailto:hello@haritha.design">hello@haritha.design</a></li>
+              <li>Instagram: <a href="#" aria-label="Instagram profile">@haritha.design</a></li>
+              <li>Location: Andhra Pradesh, India</li>
+            </ul>
+            <p class="note">Tip: Replace placeholder social links with your real profile URLs.</p>
+          </article>
+
+          <form class="contact-card contact-form" aria-label="Contact form">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" placeholder="John Doe" required />
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="john@email.com" required />
+
+            <label for="message">Project details</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <p class="note">This demo form is static. Connect it to Formspree, Netlify Forms, or a backend API.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    © <span id="year"></span> Haritha. All rights reserved.
+    © <span id="year"></span> Haritha · Portfolio Website
   </footer>
 
   <script>
